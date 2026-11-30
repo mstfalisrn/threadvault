@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Payments migration - Gemini</title>
+</head>
+<body>
+  <div data-test-id="conversation-title">Payments migration</div>
+  <nav>
+    <a href="/app/conv-g1" aria-label="Payments migration">Payments migration</a>
+    <a href="/app/conv-g2" aria-label="Second chat">Second chat</a>
+  </nav>
+  <main class="chat-scroller">
+    <user-query>
+      <div class="query-text"><p>What is the refactor plan? Look at the attached screenshot.</p></div>
+      <img src="__ASSET_BASE__/upload.png" alt="screenshot" width="64" height="64">
+    </user-query>
+    <model-response>
+      <div class="markdown">
+        <p>The plan has three steps:</p>
+        <ol>
+          <li>Expand</li>
+          <li>Migrate</li>
+        </ol>
+        <pre><code class="language-js">const handler = create({ idempotent: true });</code></pre>
+        <table>
+          <tr><th>Step</th><th>Duration</th></tr>
+          <tr><td>1</td><td>1 day</td></tr>
+        </table>
+      </div>
+    </model-response>
+    <user-query>
+      <div class="query-text"><p>And the rollback plan?</p></div>
+    </user-query>
+    <model-response>
+      <div class="markdown"><p>Rollback can be done with a <strong>feature flag</strong>.</p></div>
+    </model-response>
+  </main>
+</body>
+</html>

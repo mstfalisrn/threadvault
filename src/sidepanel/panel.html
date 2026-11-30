@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ThreadVault</title>
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <header class="top">
+    <img class="logo" src="../../icons/icon-32.png" alt="" width="28" height="28">
+    <div class="titles">
+      <h1>ThreadVault</h1>
+      <p id="siteLine">Detecting page…</p>
+    </div>
+    <button id="refreshBtn" class="icon-btn" title="Refresh conversation list" aria-label="Refresh">
+      <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" focusable="false">
+        <path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9" fill="none" stroke="currentColor"
+              stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M13.6 1.6v3.2h-3.2" fill="none" stroke="currentColor"
+              stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </header>
+
+  <section id="unsupported" class="card notice hidden">
+    <h2>Not a supported page</h2>
+    <p>Open a conversation on one of these sites, then click refresh:</p>
+    <ul class="sites">
+      <li><a href="https://chatgpt.com/" target="_blank" rel="noopener">chatgpt.com</a></li>
+      <li><a href="https://claude.ai/" target="_blank" rel="noopener">claude.ai</a></li>
+      <li><a href="https://gemini.google.com/app" target="_blank" rel="noopener">gemini.google.com</a></li>
+    </ul>
+    <p class="muted small">The extension only runs on the tab you point it at — nothing is read in the background.</p>
+  </section>
+
+  <section id="errorBox" class="card notice error hidden">
+    <h2 id="errTitle">Something went wrong</h2>
+    <p id="errBody"></p>
+    <button id="retryBtn" class="ghost">Try again</button>
+  </section>
+
+  <main id="main" class="hidden">
+    <section class="card">
+      <div class="row">
+        <input id="search" type="search" placeholder="Filter conversations…" autocomplete="off">
+        <span id="countBadge" class="badge">0</span>
+      </div>
+      <div class="row filters">
+        <label class="field">
+          <span>Since</span>
+          <input id="since" type="date">
+        </label>
+        <label class="field narrow">
+          <span>Max</span>
+          <input id="limit" type="number" min="1" max="500" value="50">
+        </label>
+        <button id="clearFilters" class="link-btn" type="button">clear</button>
+      </div>
+      <div class="row slim">
+        <label class="check"><input id="selectAll" type="checkbox"><span>Select all</span></label>
+        <span id="listNote" class="muted small"></span>
+      </div>
+      <ul id="list" class="list"></ul>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">Package</h2>
+      <div class="row formats">
+        <label class="check"><input type="checkbox" id="fmtMd" checked><span>Markdown</span></label>
+        <label class="check"><input type="checkbox" id="fmtHtml" checked><span>HTML</span></label>
+        <label class="check"><input type="checkbox" id="fmtJson" checked><span>JSON</span></label>
+      </div>
+      <label class="check"><input type="checkbox" id="withAttachments" checked>
+        <span>Download attachments &amp; embed extracted text</span></label>
+      <label class="check"><input type="checkbox" id="withIndex" checked>
+        <span>Add browsable index.html + README</span></label>
+      <label class="check"><input type="checkbox" id="askSaveAs">
+        <span>Ask where to save (Save as dialog)</span></label>
+      <label class="check"><input type="checkbox" id="optStitch" checked> Merge page slices (name-1.png, name-2.png…) into one image</label>
+      <p class="muted small">One ZIP per export. Files larger than 20 MB are skipped and listed in the export notes.</p>
+      <div class="row capture">
+        <button id="captureBtn" class="ghost">Capture a download (60 s)</button>
+        <span id="captureState" class="muted small"></span>
+      </div>
+      <p class="muted small">Arm this, then click a file card in the chat. ThreadVault cancels the
+        browser download, fetches the real file and saves it with its proper name.</p>
+    </section>
+
+    <section class="card sticky">
+      <div class="row actions">
+        <button id="exportBtn" class="primary" disabled>Export selected</button>
+        <button id="cancelBtn" class="ghost hidden">Cancel</button>
+      </div>
+      <div id="progressWrap" class="progress hidden">
+        <div class="bar"><div id="bar" class="fill"></div></div>
+        <p id="progressText" class="muted small"></p>
+      </div>
+      <ul id="log" class="log"></ul>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>Runs locally · no server · no analytics</span>
+    <a href="https://github.com/mstfalisrn/threadvault" target="_blank" rel="noopener" id="repoLink" class="hidden">source</a>
+  </footer>
+
+  <script src="../core/util.js"></script>
+  <script src="../core/model.js"></script>
+  <script src="../core/exporters.js"></script>
+  <script src="../core/zip.js"></script>
+  <script src="panel.js"></script>
+</body>
+</html>

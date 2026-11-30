@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Refactor a payments service</title>
+</head>
+<body>
+  <main>
+    <article data-testid="conversation-turn-1">
+      <div data-message-author-role="user">
+        <div class="markdown"><p>Merhaba, payments servisini refactor etmek istiyorum.</p></div>
+      </div>
+    </article>
+    <article data-testid="conversation-turn-2">
+      <div data-message-author-role="assistant">
+        <div class="markdown">
+          <p>My suggestion: <strong>idempotency</strong> layer.</p>
+          <pre><code class="language-js">const h = create({ idempotent: true });</code></pre>
+        </div>
+      </div>
+    </article>
+    <article data-testid="conversation-turn-5">
+      <div data-message-author-role="assistant">
+        <div class="markdown">
+          <p>The document is ready: <a href="/backend-api/estuary/content?id=file-9&amp;sig=abc" download="spec.docx">spec.docx</a></p>
+        </div>
+      </div>
+    </article>
+    <article data-testid="conversation-turn-6">
+      <div data-message-author-role="assistant">
+        <div class="markdown">
+          <p>Second document:
+            <a id="sandbox-chip" href="sandbox:/mnt/data/clicked.docx">clicked.docx</a>
+          </p>
+        </div>
+      </div>
+    </article>
+  </main>
+  <script>
+    document.getElementById('sandbox-chip').addEventListener('click', function (ev) {
+      ev.preventDefault();
+      var a = document.createElement('a');
+      a.href = '/backend-api/estuary/content?id=file-10&sig=click';
+      a.download = 'clicked.docx';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    });
+  </script>
+</body>
+</html>

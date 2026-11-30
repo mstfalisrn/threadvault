@@ -1,0 +1,11 @@
+{
+  "name": "threadvault",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ThreadVault — Chrome extension that exports ChatGPT, Claude and Gemini conversations with attachments.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node test/run.js",
+    "test:extension": "node test/extension.js"
+  }
+}

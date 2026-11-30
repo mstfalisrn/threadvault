@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "ThreadVault — AI Chat Exporter",
+  "version": "1.10.0",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA0BdTJummYohrreIdHVG7XsaQ62wdqjyf3UWBuTcNJhObgW3FJVIs5j/Lw1yPQl/nRivt5fBLCjy5H1XS5mcQ74kB4Fa/bCuRW2UHHR/USOoQ1p/EGFLTivUy02GmK/FyoCe5Bq9hav80mVPlR1pXloQgowlOpwBiWoLllZC7+a3F1GwxmrrmI+CzDS0JXl84MpiDDmng5+ukeLLIKrR9djL0PNszb6vcsVpRI+R749h6C0JxuY09vcSXTP/aFaJ4J6t/nvRi3ElROW/lcM5mzKe3EJX2DvvOuXoGJsqJIzg9M7pFVU8L/SCrFOfv4HV0VDz6RTMyZuOElZ0nU/3e5QIDAQAB",
+  "description": "Export complete ChatGPT, Claude and Gemini conversations together with their attachments into a single offline-ready ZIP archive.",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "tabs",
+    "storage",
+    "downloads",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://chatgpt.com/*",
+    "https://chat.openai.com/*",
+    "https://*.oaiusercontent.com/*",
+    "https://claude.ai/*",
+    "https://gemini.google.com/*",
+    "https://*.googleusercontent.com/*"
+  ],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "action": {
+    "default_title": "ThreadVault",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "side_panel": {
+    "default_path": "src/sidepanel/panel.html"
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  }
+}
